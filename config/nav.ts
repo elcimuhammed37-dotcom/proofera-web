@@ -9,7 +9,7 @@ import type { NavGroup, NavLink } from "@/kit/shell/types"
 export const NAV: NavGroup[] = [
   {
     items: [
-      { title: "Genel Bakış", href: "/", icon: LayoutDashboardIcon, shortcut: "o" },
+      { title: "Genel Bakış", href: "/dashboard", icon: LayoutDashboardIcon, shortcut: "o" },
       { title: "Uygulamalı Quiz", href: "/quiz", icon: SwordsIcon, shortcut: "q" },
       { title: "Sertifikalar & Doğrulama", href: "/certificates", icon: ShieldCheckIcon, shortcut: "v" },
       { title: "Tanıtım Sayfası", href: "/landing", icon: GlobeIcon, shortcut: "t" },

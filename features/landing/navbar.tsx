@@ -39,9 +39,14 @@ export function LandingNavbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/" className={cn(buttonVariants(), "hidden md:inline-flex")}>
-            Panele Git
-          </Link>
+          <div className="hidden items-center gap-2 md:flex">
+            <Link href="/giris" className={buttonVariants({ variant: "ghost" })}>
+              Giriş Yap
+            </Link>
+            <Link href="/kayit" className={buttonVariants()}>
+              Kayıt Ol
+            </Link>
+          </div>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Menüyü aç" />}>
@@ -66,9 +71,12 @@ export function LandingNavbar() {
                 ))}
               </nav>
               <Separator />
-              <div className="p-4">
-                <Link href="/" className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                  Panele Git
+              <div className="flex flex-col gap-2 p-4">
+                <Link href="/kayit" className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+                  Kayıt Ol
+                </Link>
+                <Link href="/giris" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>
+                  Giriş Yap
                 </Link>
               </div>
             </SheetContent>

@@ -3,7 +3,7 @@
 export const NAV_LINKS = [
   { label: "Yaklaşım", href: "#yaklasim" },
   { label: "Özellikler", href: "#ozellikler" },
-  { label: "Erken Erişim", href: "#erken-erisim" },
+  { label: "Başla", href: "#basla" },
 ]
 
 export const HERO_PREVIEW_ROWS = [

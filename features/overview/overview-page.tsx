@@ -1,3 +1,5 @@
+"use client"
+
 import {
   AwardIcon,
   CheckCircle2Icon,
@@ -12,6 +14,7 @@ import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PageHeader } from "@/kit/ui-patterns/page-header"
+import { DEMO_DEFAULT_USER, useDemoSession } from "@/lib/demo-session"
 import { cn } from "@/lib/utils"
 
 const SUMMARY: { label: string; value: string; hint: string; icon: LucideIcon }[] = [
@@ -47,9 +50,15 @@ const ACTIVITIES = [
 ]
 
 export function OverviewPage() {
+  const session = useDemoSession()
+  const firstName = (session?.name ?? DEMO_DEFAULT_USER.name).split(/\s+/)[0]
+
   return (
     <>
-      <PageHeader title="Genel Bakış" description="Hoş geldin Taha. Pratik ilerlemeni ve sertifikalarını buradan takip et." />
+      <PageHeader
+        title="Genel Bakış"
+        description={`Hoş geldin ${firstName}. Pratik ilerlemeni ve sertifikalarını buradan takip et.`}
+      />
 
       <div className="grid gap-4 md:grid-cols-3">
         {SUMMARY.map((item) => (
@@ -77,7 +86,10 @@ export function OverviewPage() {
               <CardDescription>{action.description}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Link href={action.href} className={cn(buttonVariants({ variant: action.primary ? "default" : "outline" }))}>
+              <Link
+                href={action.href}
+                className={cn(buttonVariants({ variant: action.primary ? "default" : "outline" }))}
+              >
                 {action.cta}
               </Link>
             </CardContent>

@@ -1,7 +1,14 @@
+"use client"
+
+import { useRouter } from "next/navigation"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
 import { HERO_PREVIEW_ROWS } from "./proofera-data"
-import { WaitlistButton } from "./waitlist-dialog"
 
 export function Hero() {
+  const router = useRouter()
+
   return (
     <section id="top" className="py-24 sm:py-32 lg:py-36">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
@@ -15,9 +22,14 @@ export function Hero() {
           </p>
 
           <div className="mt-10">
-            <WaitlistButton variant="shimmer" size="lg">
-              Erken Erişime Katıl
-            </WaitlistButton>
+            <ShimmerButton
+              background="var(--primary)"
+              shimmerColor="#a9c8f5"
+              className="h-11 px-6 text-base font-medium shadow-lg shadow-primary/20"
+              onClick={() => router.push("/kayit")}
+            >
+              Hemen Kayıt Ol
+            </ShimmerButton>
           </div>
         </div>
 

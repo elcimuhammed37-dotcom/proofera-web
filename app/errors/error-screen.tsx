@@ -29,7 +29,7 @@ export function ErrorScreen({
         className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:48px_48px] opacity-50 [mask-image:radial-gradient(ellipse_50%_45%_at_50%_45%,black,transparent)]"
       />
       <header className="px-4 py-6 sm:px-8">
-        <Link href="/" className="w-fit">
+        <Link href="/dashboard" className="w-fit">
           <BrandLogo />
         </Link>
       </header>
@@ -40,7 +40,7 @@ export function ErrorScreen({
           description={description}
           actions={
             <>
-              <Link href="/" className={buttonVariants({ size: "lg" })}>
+              <Link href="/dashboard" className={buttonVariants({ size: "lg" })}>
                 Panele Dön
               </Link>
               {secondary && (

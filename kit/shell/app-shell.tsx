@@ -65,7 +65,7 @@ export function AppShell({ config, badges, actions, aside, home: homeTitle, chil
   const contentWidth = useCustomizer((state) => state.contentWidth)
   const Brand = config.brand.logo
   const links = [...config.nav.flatMap((group) => group.items), ...config.secondary]
-  const home = { title: homeTitle ?? titleFor("/", links) ?? "Overview", href: "/" }
+  const home = { title: homeTitle ?? titleFor("/dashboard", links) ?? "Genel Bakış", href: "/dashboard" }
   // The shell stays mounted across routes, so the mobile menu closes itself when a link is followed.
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -108,7 +108,7 @@ export function AppShell({ config, badges, actions, aside, home: homeTitle, chil
                 </nav>
               </SheetContent>
             </Sheet>
-            <Link href="/" className="flex items-center gap-2 font-medium">
+            <Link href="/dashboard" className="flex items-center gap-2 font-medium">
               <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <Brand className="size-4" />
               </span>

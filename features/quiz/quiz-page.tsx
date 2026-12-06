@@ -673,7 +673,7 @@ export function QuizPage() {
                     <GiftIcon className="size-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold">Kazanılan Lootbox Ödülü: {track.lootboxReward}</p>
+                    <p className="text-sm font-semibold">Kazanılan Kasa Ödülü: {track.lootboxReward}</p>
                     <p className="text-xs text-muted-foreground">
                       Ödül paketiniz geliştirici profilinize ve doğrulama kaydınıza tanımlandı.
                     </p>

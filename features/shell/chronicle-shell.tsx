@@ -2,15 +2,17 @@
 
 import { KeyboardIcon, MoonIcon } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useMemo } from "react"
+import { useRouter } from "next/navigation"
+import { useEffect, useMemo } from "react"
 
 import { NAV, SECONDARY_NAV } from "@/config/nav"
 import { SITE } from "@/config/site"
 import { CommandMenuProvider, type CommandAction } from "@/kit/command/command-menu"
 import { AppShell } from "@/kit/shell/app-shell"
 import { ShortcutsProvider, useShortcutsHelp } from "@/kit/shortcuts/shortcuts"
+import { clearDemoSession, useDemoSession } from "@/lib/demo-session"
 
-/** Kontrol panelinin çerçevesi: kenar çubuğu, ⌘K araması ve G kısayolları. */
+/** Kontrol panelinin çerçevesi: oturum kontrolü, kenar çubuğu, ⌘K araması ve G kısayolları. */
 const LINKS = [...NAV.flatMap((group) => group.items), ...SECONDARY_NAV]
 
 function Commands({ children }: { children: React.ReactNode }) {
@@ -27,7 +29,14 @@ function Commands({ children }: { children: React.ReactNode }) {
         group: "Tercihler",
         run: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
       },
-      { id: "shortcuts", title: "Klavye kısayolları", icon: KeyboardIcon, shortcut: "?", group: "Tercihler", run: () => help?.openHelp() },
+      {
+        id: "shortcuts",
+        title: "Klavye kısayolları",
+        icon: KeyboardIcon,
+        shortcut: "?",
+        group: "Tercihler",
+        run: () => help?.openHelp(),
+      },
     ],
     [help, resolvedTheme, setTheme]
   )
@@ -40,6 +49,38 @@ function Commands({ children }: { children: React.ReactNode }) {
 }
 
 export function ChronicleShell({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+  const session = useDemoSession()
+
+  useEffect(() => {
+    if (session === null) {
+      router.replace("/giris")
+    }
+  }, [router, session])
+
+  const activeConfig = useMemo(
+    () =>
+      session
+        ? {
+            ...SITE,
+            user: {
+              ...SITE.user,
+              name: session.name,
+              email: session.email,
+              onLogout: () => {
+                clearDemoSession()
+                router.replace("/giris")
+              },
+            },
+          }
+        : SITE,
+    [router, session]
+  )
+
+  if (!session) {
+    return <div className="min-h-svh bg-background" />
+  }
+
   return (
     <ShortcutsProvider
       links={LINKS}
@@ -51,7 +92,7 @@ export function ChronicleShell({ children }: { children: React.ReactNode }) {
       ]}
     >
       <Commands>
-        <AppShell config={SITE} badges={{}}>
+        <AppShell config={activeConfig} badges={{}}>
           {children}
         </AppShell>
       </Commands>

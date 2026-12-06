@@ -1,9 +1,5 @@
 import { cn } from "@/lib/utils"
 
-/**
- * A rough strength score, 0 to 4: length does most of the work, the way
- * passphrases are meant to. Swap in zxcvbn or your auth provider's check.
- */
 export function passwordStrength(password: string, minimum = 12) {
   if (!password) {
     return 0
@@ -19,24 +15,42 @@ export function passwordStrength(password: string, minimum = 12) {
 }
 
 const LEVELS = [
-  { label: "Too short", bar: "bg-destructive" },
-  { label: "Weak", bar: "bg-destructive" },
-  { label: "Fair", bar: "bg-warning" },
-  { label: "Good", bar: "bg-success" },
-  { label: "Strong", bar: "bg-success" },
+  { label: "Çok kısa", bar: "bg-destructive" },
+  { label: "Zayıf", bar: "bg-destructive" },
+  { label: "Orta", bar: "bg-warning" },
+  { label: "İyi", bar: "bg-success" },
+  { label: "Güçlü", bar: "bg-success" },
 ]
 
-/** Four segments that fill and recolour as the password gets stronger, with the word for it. */
-export function StrengthMeter({ password, minimum = 12, id, className }: { password: string; minimum?: number; id?: string; className?: string }) {
+/** Şifre güçlendikçe dolan ve renk değiştiren dört segmentli gösterge. */
+export function StrengthMeter({
+  password,
+  minimum = 8,
+  id,
+  className,
+}: {
+  password: string
+  minimum?: number
+  id?: string
+  className?: string
+}) {
   const score = passwordStrength(password, minimum)
   return (
     <div id={id} className={cn("flex items-center gap-3", className)} aria-live="polite">
       <div className="flex flex-1 gap-1" aria-hidden>
         {[1, 2, 3, 4].map((step) => (
-          <span key={step} className={cn("h-1.5 flex-1 rounded-full transition-colors duration-250", password && score >= step ? LEVELS[score].bar : "bg-muted")} />
+          <span
+            key={step}
+            className={cn(
+              "h-1.5 flex-1 rounded-full transition-colors duration-250",
+              password && score >= step ? LEVELS[score].bar : "bg-muted"
+            )}
+          />
         ))}
       </div>
-      <span className="w-16 text-end text-xs text-muted-foreground">{password ? LEVELS[score].label : "Strength"}</span>
+      <span className="w-16 text-end text-xs text-muted-foreground">
+        {password ? LEVELS[score].label : "Güç"}
+      </span>
     </div>
   )
 }

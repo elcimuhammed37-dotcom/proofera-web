@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar"
 
-import { Link } from "../framework"
+import { Link, useRouter } from "../framework"
 import type { ShellUser } from "./types"
 
 export function initials(name: string): string {
@@ -27,6 +27,16 @@ export function initials(name: string): string {
 }
 
 export function UserMenuContent({ user }: { user: ShellUser }) {
+  const router = useRouter()
+
+  function handleLogout() {
+    if (user.onLogout) {
+      user.onLogout()
+      return
+    }
+    router.push("/giris")
+  }
+
   return (
     <>
       <DropdownMenuGroup>
@@ -45,7 +55,7 @@ export function UserMenuContent({ user }: { user: ShellUser }) {
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem render={<Link href="/" />}>
+        <DropdownMenuItem render={<Link href="/dashboard" />}>
           <BadgeCheckIcon />
           Genel Bakış
         </DropdownMenuItem>
@@ -56,7 +66,7 @@ export function UserMenuContent({ user }: { user: ShellUser }) {
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem render={<Link href="/landing" />}>
+        <DropdownMenuItem onClick={handleLogout}>
           <LogOutIcon />
           Çıkış Yap
         </DropdownMenuItem>
@@ -73,7 +83,10 @@ export function NavUser({ user }: { user: ShellUser }) {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground" />
+              <SidebarMenuButton
+                size="lg"
+                className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
+              />
             }
           >
             <Avatar className="size-8 rounded-lg">
