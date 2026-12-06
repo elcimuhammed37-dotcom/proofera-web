@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils"
 import { Link } from "../framework"
 import { useCommandMenu } from "../command/command-menu"
 import { useCustomizer } from "../customizer/customizer-provider"
-import { CustomizerPanel } from "../customizer/customizer-panel"
 import { AppSidebar } from "./app-sidebar"
 import { BreadcrumbLabelProvider, Breadcrumbs, titleFor } from "./breadcrumbs"
 import { ModeToggle } from "./mode-toggle"
@@ -35,7 +34,7 @@ function SearchButton() {
       {/* The visible word is the name (no aria-label), so the name always matches what is on screen. */}
       <span className="flex items-center gap-2">
         <SearchIcon />
-        <span className="sr-only sm:not-sr-only">Search…</span>
+        <span className="sr-only sm:not-sr-only">Ara…</span>
       </span>
       <KbdGroup aria-hidden className="hidden sm:inline-flex">
         <Kbd>⌘</Kbd>
@@ -83,7 +82,6 @@ export function AppShell({ config, badges, actions, aside, home: homeTitle, chil
       <SearchButton />
       {actions}
       <ModeToggle />
-      <CustomizerPanel />
     </div>
   )
 
@@ -93,7 +91,7 @@ export function AppShell({ config, badges, actions, aside, home: homeTitle, chil
         <div className="flex min-h-svh flex-col">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:px-6">
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" />}>
+              <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menüyü aç" />}>
                 <MenuIcon />
               </SheetTrigger>
               <SheetContent side="left" className="w-72">
@@ -119,7 +117,7 @@ export function AppShell({ config, badges, actions, aside, home: homeTitle, chil
             <TopNav groups={config.nav} />
             {toolbar}
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu" />}>
+              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" aria-label="Hesap menüsü" />}>
                 <Avatar className="size-7">
                   {config.user.avatar && <AvatarImage src={config.user.avatar} alt={config.user.name} />}
                   <AvatarFallback>{initials(config.user.name)}</AvatarFallback>

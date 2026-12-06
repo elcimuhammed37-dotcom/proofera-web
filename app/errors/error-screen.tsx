@@ -41,7 +41,7 @@ export function ErrorScreen({
           actions={
             <>
               <Link href="/" className={buttonVariants({ size: "lg" })}>
-                Go to the dashboard
+                Panele Dön
               </Link>
               {secondary && (
                 <Link href={secondary.href} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card")}>

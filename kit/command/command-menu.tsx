@@ -62,7 +62,7 @@ export function CommandMenuProvider({
   links,
   actions,
   search,
-  description = "Search records, jump to a page, or run an action.",
+  description = "Bir sayfaya git veya bir işlem çalıştır.",
   children,
 }: {
   links: NavLink[]
@@ -131,7 +131,7 @@ export function CommandMenuProvider({
   }, {})
 
   const actionGroups = actions.reduce<Record<string, CommandAction[]>>((acc, action) => {
-    ;(acc[action.group ?? "Actions"] ??= []).push(action)
+    ;(acc[action.group ?? "İşlemler"] ??= []).push(action)
     return acc
   }, {})
 

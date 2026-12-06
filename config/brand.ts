@@ -1,4 +1,4 @@
-import { ChronicleMark } from "@/components/chronicle/logo"
+import { ProofEraMark } from "@/components/chronicle/logo"
 
 /**
  * The product's identity, in one place. Every surface (sidebar workspace
@@ -10,11 +10,11 @@ import { ChronicleMark } from "@/components/chronicle/logo"
  * sidebar and the auth pages. Set `show: false` to remove all of them.
  */
 export const BRAND = {
-  name: "Chronicle",
-  tagline: "The admin for your subscription business",
-  mark: ChronicleMark,
+  name: "ProofEra",
+  tagline: "Kanıta dayalı yetkinlik ve doğrulama platformu",
+  mark: ProofEraMark,
   credits: {
-    show: true,
+    show: false,
     by: "ShadcnStore",
     // Tagged so ShadcnStore can count visits from the credit; change or drop the tags freely.
     // The public demo shares ShadcnStore's analytics, where tags would split the visit, so it links plain.

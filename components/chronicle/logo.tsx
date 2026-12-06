@@ -1,6 +1,25 @@
 import { cn } from "@/lib/utils"
 
 /**
+ * ProofEra's mark: the logo in public/logo.jpg, clipped to a rounded tile so it
+ * sits on light and dark surfaces alike. config/brand.ts points at this one.
+ */
+export function ProofEraMark({ className }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.jpg`}
+      alt=""
+      aria-hidden
+      width={24}
+      height={24}
+      decoding="async"
+      className={cn("size-4 shrink-0 rounded-md object-cover", className)}
+    />
+  )
+}
+
+/**
  * Chronicle's mark: a tile in the theme's primary colour holding an open "C"
  * that closes on a dot, a timeline that ends today. Drawn with the primary
  * tokens, so it follows the customizer. config/brand.ts says which mark the

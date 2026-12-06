@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronsUpDownIcon, PlusIcon } from "lucide-react"
+import { ChevronsUpDownIcon } from "lucide-react"
 import { useState } from "react"
 
 import {
@@ -9,7 +9,6 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -17,7 +16,7 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/c
 
 import type { Workspace } from "./types"
 
-export function WorkspaceSwitcher({ workspaces, labels = { group: "Workspaces", add: "Add workspace" } }: { workspaces: Workspace[]; labels?: { group: string; add: string } }) {
+export function WorkspaceSwitcher({ workspaces, labels = { group: "Paneller", add: "Panel ekle" } }: { workspaces: Workspace[]; labels?: { group: string; add?: string } }) {
   const { isMobile } = useSidebar()
   const [active, setActive] = useState(workspaces[0])
   const Logo = active.logo
@@ -51,19 +50,10 @@ export function WorkspaceSwitcher({ workspaces, labels = { group: "Workspaces", 
                       <Icon className="size-4" />
                     </div>
                     {workspace.name}
-                    {workspace.id === active.id && <DropdownMenuShortcut>Current</DropdownMenuShortcut>}
+                    {workspace.id === active.id && <DropdownMenuShortcut>Geçerli</DropdownMenuShortcut>}
                   </DropdownMenuItem>
                 )
               })}
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem className="gap-2 p-2">
-                <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-                  <PlusIcon />
-                </div>
-                <span className="text-muted-foreground">{labels.add}</span>
-              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

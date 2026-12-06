@@ -30,13 +30,13 @@ export default function CommandPalette({ open, onOpenChange, description, text, 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0" showCloseButton={false}>
         <DialogHeader className="sr-only">
-          <DialogTitle>Search and actions</DialogTitle>
+          <DialogTitle>Ara ve işlem çalıştır</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Command>
-        <CommandInput placeholder="Search or type a command…" value={text} onValueChange={onTextChange} />
+        <CommandInput placeholder="Ara veya bir komut yazın…" value={text} onValueChange={onTextChange} />
         <CommandList>
-          <CommandEmpty>{searching ? <Spinner className="mx-auto" /> : "Nothing found."}</CommandEmpty>
+          <CommandEmpty>{searching ? <Spinner className="mx-auto" /> : "Sonuç bulunamadı."}</CommandEmpty>
           {Object.entries(groups).map(([group, items]) => (
             <CommandGroup key={group} heading={group}>
               {items.map((result) => {
@@ -71,7 +71,7 @@ export default function CommandPalette({ open, onOpenChange, description, text, 
             </CommandGroup>
           ))}
           <CommandSeparator />
-          <CommandGroup heading="Go to">
+          <CommandGroup heading="Git">
             {pages.map((page) => {
               const Icon = page.icon
               return (

@@ -29,7 +29,7 @@ export function ModeToggle() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Toggle dark mode"
+            aria-label="Koyu temayı aç/kapat"
             onClick={() => crossFade(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))}
           />
         }
@@ -40,7 +40,7 @@ export function ModeToggle() {
         </span>
       </TooltipTrigger>
       <TooltipContent className="flex items-center gap-2">
-        {resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
+        {resolvedTheme === "dark" ? "Açık tema" : "Koyu tema"}
         <Kbd>D</Kbd>
       </TooltipContent>
     </Tooltip>

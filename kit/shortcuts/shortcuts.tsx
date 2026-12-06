@@ -86,8 +86,8 @@ export function ShortcutsProvider({
 
   const all: Shortcut[] = [
     ...extra,
-    ...targets.map((target) => ({ keys: ["G", target.key.toUpperCase()], label: `Go to ${target.title}` })),
-    { keys: ["?"], label: "Show keyboard shortcuts" },
+    ...targets.map((target) => ({ keys: ["G", target.key.toUpperCase()], label: `${target.title} sayfasına git` })),
+    { keys: ["?"], label: "Klavye kısayollarını göster" },
   ]
 
   return (
@@ -96,8 +96,8 @@ export function ShortcutsProvider({
       <Sheet open={help} onOpenChange={setHelp}>
         <SheetContent className="sm:max-w-sm">
           <SheetHeader>
-            <SheetTitle>Keyboard shortcuts</SheetTitle>
-            <SheetDescription>Press these anywhere outside a text field.</SheetDescription>
+            <SheetTitle>Klavye kısayolları</SheetTitle>
+            <SheetDescription>Bunları bir metin alanı dışında her yerde kullanabilirsiniz.</SheetDescription>
           </SheetHeader>
           <ul className="flex flex-col gap-3 px-4 pb-4">
             {all.map((shortcut) => (
