@@ -437,8 +437,8 @@ export function QuizPage() {
             <CardContent className="flex flex-col gap-5 pt-2">
               <div className="flex flex-col gap-2">
                 <p className="text-sm text-muted-foreground">{currentQuestion.scenario}</p>
-                <div className="overflow-x-auto rounded-xl border bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-zinc-100">
-                  <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5 text-[11px] text-zinc-400">
+                <div className="overflow-x-auto rounded-xl border border-sidebar-border bg-sidebar p-4 font-mono text-xs leading-relaxed text-sidebar-foreground">
+                  <div className="mb-2 flex items-center justify-between border-b border-sidebar-foreground/15 pb-1.5 text-[11px] text-sidebar-foreground/70">
                     <span>senaryo.{currentQuestion.codeLang}</span>
                     <span>Pratik Vaka</span>
                   </div>

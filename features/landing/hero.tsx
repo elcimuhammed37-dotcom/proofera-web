@@ -24,7 +24,7 @@ export function Hero() {
           <div className="mt-10">
             <ShimmerButton
               background="var(--primary)"
-              shimmerColor="#a9c8f5"
+              shimmerColor="var(--primary-foreground)"
               className="h-11 px-6 text-base font-medium shadow-lg shadow-primary/20"
               onClick={() => router.push("/kayit")}
             >

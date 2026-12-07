@@ -12,7 +12,7 @@ export const NAV: NavGroup[] = [
       { title: "Genel Bakış", href: "/dashboard", icon: LayoutDashboardIcon, shortcut: "o" },
       { title: "Uygulamalı Quiz", href: "/quiz", icon: SwordsIcon, shortcut: "q" },
       { title: "Sertifikalar & Doğrulama", href: "/certificates", icon: ShieldCheckIcon, shortcut: "v" },
-      { title: "Tanıtım Sayfası", href: "/landing", icon: GlobeIcon, shortcut: "t" },
+      { title: "Tanıtım Sayfası", href: "/tanitim", icon: GlobeIcon, shortcut: "t" },
     ],
   },
 ]

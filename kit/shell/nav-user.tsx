@@ -44,7 +44,7 @@ export function UserMenuContent({ user }: { user: ShellUser }) {
           <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
             <Avatar className="size-8 rounded-lg">
               {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
-              <AvatarFallback className="rounded-lg">{initials(user.name)}</AvatarFallback>
+              <AvatarFallback className="rounded-lg bg-primary/12 font-semibold text-primary">{initials(user.name)}</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-start text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
@@ -89,13 +89,13 @@ export function NavUser({ user }: { user: ShellUser }) {
               />
             }
           >
-            <Avatar className="size-8 rounded-lg">
+            <Avatar className="size-8 rounded-lg ring-1 ring-sidebar-foreground/20">
               {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
-              <AvatarFallback className="rounded-lg">{initials(user.name)}</AvatarFallback>
+              <AvatarFallback className="rounded-lg bg-sidebar-primary font-semibold text-sidebar-primary-foreground">{initials(user.name)}</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-start text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+              <span className="truncate text-xs text-sidebar-foreground/75">{user.email}</span>
             </div>
             <ChevronsUpDownIcon className="ms-auto" />
           </DropdownMenuTrigger>

@@ -30,12 +30,12 @@ export function WorkspaceSwitcher({ workspaces, labels = { group: "Paneller", ad
               <SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground" />
             }
           >
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-              <Logo className="size-4" />
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary/25 text-sidebar-primary-foreground ring-1 ring-sidebar-foreground/15">
+              <Logo className="size-5" />
             </div>
             <div className="grid flex-1 text-start text-sm leading-tight">
-              <span className="truncate font-medium">{active.name}</span>
-              <span className="truncate text-xs text-muted-foreground">{active.description}</span>
+              <span className="truncate font-semibold">{active.name}</span>
+              <span className="truncate text-xs text-sidebar-foreground/75">{active.description}</span>
             </div>
             <ChevronsUpDownIcon className="ms-auto" />
           </DropdownMenuTrigger>

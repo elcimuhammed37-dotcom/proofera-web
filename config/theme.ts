@@ -24,7 +24,7 @@ export const THEME = defineTheme({
     {
       id: "default",
       name: "ProofEra",
-      swatches: ["oklch(0.515 0.19 263)", "oklch(0.215 0.028 264)", "oklch(0.974 0.006 255)", "oklch(0.62 0.12 228)"],
+      swatches: ["oklch(0.495 0.195 262)", "oklch(0.255 0.08 263)", "oklch(0.994 0.004 256)", "oklch(0.942 0.028 260)"],
       radius: "0.625rem",
       light: {},
       dark: {},
