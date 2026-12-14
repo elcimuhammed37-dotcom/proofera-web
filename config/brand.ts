@@ -11,7 +11,7 @@ import { ProofEraMark } from "@/components/chronicle/logo"
  */
 export const BRAND = {
   name: "ProofEra",
-  tagline: "Kanıta dayalı yetkinlik ve doğrulama platformu",
+  tagline: "Somut çalışmalarla kanıtlanan kariyer platformu",
   mark: ProofEraMark,
   credits: {
     show: false,

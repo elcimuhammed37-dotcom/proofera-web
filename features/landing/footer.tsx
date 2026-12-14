@@ -8,7 +8,7 @@ export function Footer() {
           <BrandLogo markClassName="size-6" className="text-sm" />
         </a>
         <p className="text-xs text-muted-foreground">
-          &copy; 2026 ProofEra. Kanıta dayalı yetkinlik doğrulama altyapısı.
+          &copy; 2026 ProofEra. Genç yetenekleri ve şirketleri somut kanıtla buluşturan kariyer platformu.
         </p>
       </div>
     </footer>

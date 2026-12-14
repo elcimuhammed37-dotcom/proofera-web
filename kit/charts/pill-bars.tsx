@@ -120,14 +120,14 @@ export function PillBars({
                 if (name === "rest") {
                   return datum.expected === undefined ? null : (
                     <span className="flex w-full justify-between gap-4">
-                      <span className="text-muted-foreground">Typical</span>
+                      <span className="text-muted-foreground">Hedef</span>
                       <span className="font-mono font-medium tabular-nums text-foreground">{format(datum.expected)}</span>
                     </span>
                   )
                 }
                 return (
                   <span className="flex w-full justify-between gap-4">
-                    {datum.expected !== undefined && <span className="text-muted-foreground">So far</span>}
+                    {datum.expected !== undefined && <span className="text-muted-foreground">Mevcut</span>}
                     <span className="font-mono font-medium tabular-nums text-foreground">{format(Number(value))}</span>
                   </span>
                 )

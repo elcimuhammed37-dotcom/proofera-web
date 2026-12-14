@@ -1,3 +1,4 @@
+import { Audience } from "./audience"
 import { Comparison } from "./comparison"
 import { Cta } from "./cta"
 import { Features } from "./features"
@@ -5,7 +6,7 @@ import { Footer } from "./footer"
 import { Hero } from "./hero"
 import { LandingNavbar } from "./navbar"
 
-/** ProofEra tanıtım sayfası: yalnızca beş sade bölüm. */
+/** ProofEra tanıtım sayfası. */
 export function LandingPage() {
   return (
     <div lang="tr" className="min-h-svh bg-background text-foreground">
@@ -20,6 +21,7 @@ export function LandingPage() {
         <Hero />
         <Comparison />
         <Features />
+        <Audience />
         <Cta />
       </main>
       <Footer />

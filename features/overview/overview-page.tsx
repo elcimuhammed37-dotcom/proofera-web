@@ -2,158 +2,301 @@
 
 import {
   ArrowRightIcon,
-  AwardIcon,
-  CheckCircle2Icon,
-  FlameIcon,
+  BadgeCheckIcon,
+  BriefcaseIcon,
+  FolderCheckIcon,
+  GaugeIcon,
+  MessagesSquareIcon,
+  QrCodeIcon,
   ShieldCheckIcon,
-  SwordsIcon,
-  type LucideIcon,
+  SparklesIcon,
 } from "lucide-react"
 import Link from "next/link"
 
-import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { averageLevel, BASE_SIMULATIONS_COMPLETED, buildEvidence } from "@/features/profile/data"
+import { GradientBars, type MiniDatum } from "@/kit/charts/mini-charts"
+import { PillBars, type PillDatum } from "@/kit/charts/pill-bars"
+import { IconTile } from "@/kit/ui-patterns/icon-tile"
+import { StatusBadge, type Tone } from "@/kit/ui-patterns/status-badge"
+import { BreakdownTable, Widget, WidgetHeader, WidgetValue } from "@/kit/widgets/widget"
+import { useCareer } from "@/lib/career-store"
 import { DEMO_DEFAULT_USER, useDemoSession } from "@/lib/demo-session"
 import { cn } from "@/lib/utils"
 
-const SUMMARY: { label: string; value: string; hint: string; icon: LucideIcon }[] = [
-  { label: "Tamamlanan Pratik", value: "27", hint: "Görev, mini proje ve düello", icon: CheckCircle2Icon },
-  { label: "Aktif Seri", value: "5 gün", hint: "Üst üste çalışılan gün", icon: FlameIcon },
-  { label: "Doğrulanmış Sertifika", value: "3", hint: "Blokzincirde mühürlü kayıt", icon: AwardIcon },
-]
-
 const QUICK_ACTIONS = [
   {
-    title: "Uygulamalı Quize Başla",
-    description: "Gerçek mühendislik senaryolarını süreye karşı çözün, XP kazanın ve rozetinizi açın.",
-    href: "/quiz",
-    cta: "Quize Başla",
-    icon: SwordsIcon,
+    title: "İş Simülasyonuna Başla",
+    eyebrow: "Uygulamalı Değerlendirme",
+    description:
+      "Gerçek sektör senaryolarında (API hata ayıklama, sorgu optimizasyonu, sistem tasarımı) çözümünüzü gönderin ve kriter bazlı rapor alın.",
+    href: "/is-simulasyonlari",
+    cta: "Simülasyon Stüdyosunu Aç",
+    icon: BriefcaseIcon,
+    tone: "lead" as const,
     primary: true,
   },
   {
-    title: "Sertifika Doğrula",
-    description: "Sertifika kodunu veya QR kodunu kullanarak bir kaydın geçerliliğini kontrol edin.",
-    href: "/certificates",
-    cta: "Sertifikaları Aç",
-    icon: ShieldCheckIcon,
+    title: "Yetkinlik Profilimi Görüntüle",
+    eyebrow: "Paylaşılabilir Kariyer Kanıtı",
+    description:
+      "Projelerinizin Seviye 1–3 güvenilirlik sınıflandırmasını inceleyin ve işveren erişimi için QR kodlu profil bağlantınızı paylaşın.",
+    href: "/profilim",
+    cta: "Profilimi ve QR Kodu Aç",
+    icon: QrCodeIcon,
+    tone: "info" as const,
     primary: false,
   },
 ]
 
-const ACTIVITIES = [
-  { title: "Algoritma ve Veri Yapıları quizi tamamlandı", detail: "+420 XP", time: "Bugün" },
-  { title: "PRF-2026-WEB3 sertifikası doğrulandı", detail: "Doğrulandı", time: "Dün" },
-  { title: "Backend ve API Mimarisi düellosu kazanıldı", detail: "Üst %15", time: "2 gün önce" },
-  { title: "Graf En Kısa Yol Optimizasyonu projesi onaylandı", detail: "18/18 Test", time: "4 gün önce" },
+const SKILL_PILLS: PillDatum[] = [
+  { label: "API", title: "API Tasarımı", value: 88 },
+  { label: "SQL", title: "Veritabanı & İndeks", value: 82 },
+  { label: "Mimari", title: "Sistem Tasarımı", value: 79 },
+  { label: "Güv.", title: "Kimlik & Güvenlik", value: 91 },
+  { label: "Test", title: "Kalite & Test", value: 76 },
+]
+
+const EVIDENCE_TREND: MiniDatum[] = [
+  { label: "Ağu", value: 1 },
+  { label: "Eyl", value: 2 },
+  { label: "Eki", value: 3 },
+  { label: "Kas", value: 4 },
+  { label: "Ara", value: 5 },
 ]
 
 export function OverviewPage() {
   const session = useDemoSession()
+  const career = useCareer()
   const firstName = (session?.name ?? DEMO_DEFAULT_USER.name).split(/\s+/)[0]
+  const evidence = buildEvidence(career)
+  const completedSimulations = BASE_SIMULATIONS_COMPLETED + career.simulations.length
+  const avgLvl = averageLevel(evidence)
+
+  const recentRecords = [
+    ...career.interviews.map((r) => ({ ...r, kind: "mulakat" as const })),
+    ...career.simulations.map((r) => ({ ...r, kind: "simulasyon" as const })),
+  ]
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .slice(0, 2)
+
+  const activities: { title: string; subtitle: string; badge: string; tone: Tone; time: string }[] = [
+    ...recentRecords.map((record) => ({
+      title: record.kind === "simulasyon" ? "İş simülasyonu değerlendirmesi tamamlandı" : "Dinamik mülakat analizi tamamlandı",
+      subtitle: record.kind === "simulasyon" ? "Seviye 2 kanıt profilinize işlendi" : "Seviye 3 doğrulanmış kanıt eklendi",
+      badge: `${record.score}/100`,
+      tone: (record.score >= 75 ? "success" : "info") as Tone,
+      time: new Date(record.at).toLocaleDateString("tr-TR"),
+    })),
+    {
+      title: "Kimlik Doğrulamalı REST API Servisi doğrulandı",
+      subtitle: "Dinamik Mülakat Doğrulamalı proje çıktısı",
+      badge: "Seviye 3",
+      tone: "success" as Tone,
+      time: "2 gün önce",
+    },
+    {
+      title: "Veritabanı Sorgu Optimizasyonu onaylandı",
+      subtitle: "İş Simülasyonu Onaylı performans analizi",
+      badge: "Seviye 2",
+      tone: "info" as Tone,
+      time: "5 gün önce",
+    },
+    {
+      title: "Kişisel Görev Takip Uygulaması sınıflandırıldı",
+      subtitle: "Proje İncelemesi tamamlandı",
+      badge: "Seviye 1",
+      tone: "muted" as Tone,
+      time: "1 hafta önce",
+    },
+  ].slice(0, 4)
+
+  const lvl1 = evidence.filter((e) => e.level === 1).length
+  const lvl2 = evidence.filter((e) => e.level === 2).length
+  const lvl3 = evidence.filter((e) => e.level === 3).length
 
   return (
     <>
-      {/* Mavi-Beyaz Karşılama Başlığı */}
-      <div className="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-sidebar p-6 text-sidebar-foreground shadow-(--surface-shadow-raised) sm:flex-row sm:items-center sm:p-7">
+      {/* Kurumsal Mavi-Beyaz Karşılama Alanı */}
+      <div className="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-sidebar p-6 text-sidebar-foreground shadow-(--surface-shadow-raised) sm:p-7 lg:flex-row lg:items-center">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(95%_90%_at_0%_0%,color-mix(in_oklch,var(--sidebar-primary)_40%,transparent),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(95%_90%_at_0%_0%,color-mix(in_oklch,var(--sidebar-primary)_42%,transparent),transparent_65%)]"
         />
-        <div className="flex flex-col gap-1.5">
-          <span className="w-fit rounded-full border border-sidebar-foreground/20 bg-sidebar-foreground/10 px-2.5 py-0.5 text-xs font-medium">
+        <div className="flex flex-col gap-2">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-sidebar-foreground/20 bg-sidebar-foreground/10 px-3 py-0.5 text-xs font-medium">
+            <SparklesIcon className="size-3.5" aria-hidden />
             Öğrenci Paneli · Genel Bakış
           </span>
           <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
             Hoş geldin, {firstName}.
           </h1>
-          <p className="text-sm text-sidebar-foreground/80">
-            Pratik ilerlemeni, aktif çalışma serini ve doğrulanmış yetkinlik sertifikalarını buradan yönetebilirsin.
+          <p className="max-w-2xl text-sm leading-relaxed text-sidebar-foreground/85">
+            Somut çalışmalarını ve güvenilirlik seviyelerini buradan takip edebilir, iş simülasyonları ve dinamik mülakatlarla kanıt profilini güçlendirebilirsin.
           </p>
         </div>
-        <Link
-          href="/quiz"
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "shrink-0 bg-card text-foreground shadow-sm hover:bg-card/90"
-          )}
-        >
-          Yeni Quize Başla
-          <ArrowRightIcon data-icon="inline-end" />
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-2.5">
+          <Link
+            href="/is-simulasyonlari"
+            className={cn(buttonVariants({ size: "lg" }), "bg-card text-foreground shadow-sm hover:bg-card/90")}
+          >
+            Simülasyona Başla
+            <ArrowRightIcon data-icon="inline-end" />
+          </Link>
+          <Link
+            href="/dinamik-mulakat"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "border-sidebar-foreground/25 bg-sidebar-foreground/10 text-sidebar-foreground hover:bg-sidebar-foreground/20 hover:text-sidebar-foreground"
+            )}
+          >
+            <MessagesSquareIcon data-icon="inline-start" />
+            Dinamik Mülakat
+          </Link>
+        </div>
       </div>
 
-      {/* 3 Özet Kartı */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {SUMMARY.map((item) => (
-          <Card key={item.label} className="shadow-(--surface-shadow)">
-            <CardHeader>
-              <CardDescription className="flex items-center gap-2 font-medium text-muted-foreground">
-                <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-                  <item.icon className="size-4" />
-                </span>
-                {item.label}
-              </CardDescription>
-              <CardTitle className="pt-1 text-3xl font-bold text-foreground tabular-nums">
-                {item.value}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">{item.hint}</CardContent>
-          </Card>
-        ))}
+      {/* 3 Kit Özet Widget'ı (Grafik Destekli) */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Widget className="justify-between">
+          <WidgetHeader
+            title="Doğrulanmış Proje Kanıtı"
+            icon={BadgeCheckIcon}
+            action={<StatusBadge tone="success">Aktif Profil</StatusBadge>}
+          />
+          <div className="flex items-end justify-between gap-4 pe-(--card-spacing)">
+            <WidgetValue
+              value={String(evidence.length)}
+              caption={`${lvl3} Seviye 3 · ${lvl2} Seviye 2 · ${lvl1} Seviye 1`}
+              size="lg"
+            />
+            <div className="h-14 w-28 shrink-0">
+              <GradientBars
+                data={[...EVIDENCE_TREND.slice(0, 4), { label: "Bugün", value: evidence.length }]}
+                className="h-14"
+              />
+            </div>
+          </div>
+        </Widget>
+
+        <Widget className="justify-between">
+          <WidgetHeader
+            title="Tamamlanan İş Simülasyonu"
+            icon={BriefcaseIcon}
+            action={<StatusBadge tone="info">Seviye 2 Kanıtı</StatusBadge>}
+          />
+          <div className="flex items-end justify-between gap-4 pe-(--card-spacing)">
+            <WidgetValue
+              value={String(completedSimulations)}
+              caption="Gerçekçi sektör senaryoları"
+              size="lg"
+            />
+            <IconTile icon={FolderCheckIcon} tone="info" size="lg" />
+          </div>
+        </Widget>
+
+        <Widget className="justify-between">
+          <WidgetHeader
+            title="Ortalama Güvenilirlik Düzeyi"
+            icon={GaugeIcon}
+            action={<StatusBadge tone="info">3 Üzerinden</StatusBadge>}
+          />
+          <div className="flex items-end justify-between gap-4 pe-(--card-spacing)">
+            <WidgetValue
+              value={`Seviye ${avgLvl.toLocaleString("tr-TR")}`}
+              caption="Tüm kanıtların ağırlıklı ortalaması"
+              size="lg"
+            />
+            <IconTile icon={ShieldCheckIcon} tone="lead" size="lg" />
+          </div>
+        </Widget>
       </div>
 
       {/* Hızlı İşlem Kartları */}
       <div className="grid gap-4 md:grid-cols-2">
         {QUICK_ACTIONS.map((action) => (
-          <Card
+          <Widget
             key={action.href}
             className={cn(
-              "shadow-(--surface-shadow)",
-              action.primary && "border-primary/25 ring-1 ring-primary/15"
+              "justify-between transition-all duration-250 hover:-translate-y-0.5 hover:shadow-(--surface-shadow-raised)",
+              action.primary && "ring-2 ring-primary/18"
             )}
           >
-            <CardHeader>
-              <span className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
-                <action.icon className="size-5" />
-              </span>
-              <CardTitle className="text-lg">{action.title}</CardTitle>
-              <CardDescription>{action.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
+            <div className="flex flex-col gap-3 px-(--card-spacing)">
+              <div className="flex items-center justify-between gap-3">
+                <IconTile icon={action.icon} tone={action.tone} size="md" />
+                <span className="font-mono text-[11px] font-semibold tracking-wider text-primary uppercase">
+                  {action.eyebrow}
+                </span>
+              </div>
+              <div>
+                <h2 className="font-heading text-lg font-semibold tracking-tight">{action.title}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{action.description}</p>
+              </div>
+            </div>
+            <div className="px-(--card-spacing)">
               <Link
                 href={action.href}
                 className={cn(buttonVariants({ variant: action.primary ? "default" : "outline" }))}
               >
                 {action.cta}
+                <ArrowRightIcon data-icon="inline-end" />
               </Link>
-            </CardContent>
-          </Card>
+            </div>
+          </Widget>
         ))}
       </div>
 
-      {/* Son Aktiviteler */}
-      <Card className="shadow-(--surface-shadow)">
-        <CardHeader>
-          <CardTitle>Son Aktiviteler</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="divide-y">
-            {ACTIVITIES.map((activity) => (
-              <li key={activity.title} className="flex items-center justify-between gap-4 py-3 text-sm">
-                <div className="flex min-w-0 flex-col">
+      {/* Alt Satır: Yetkinlik Alanı Analizi + Son Aktiviteler */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <Widget className="justify-between">
+          <WidgetHeader
+            title="Yetkinlik Alanı Dağılımı"
+            icon={GaugeIcon}
+            action={
+              <Link href="/profilim" className="text-xs font-medium text-primary hover:underline">
+                Tümünü Gör
+              </Link>
+            }
+          />
+          <div className="px-(--card-spacing)">
+            <PillBars data={SKILL_PILLS} barSize={26} className="h-32" format={(v) => `${v}/100`} />
+          </div>
+          <BreakdownTable
+            columns={["Seviye 1", "Seviye 2", "Seviye 3"]}
+            rows={[
+              { label: "Kanıt Dağılımı", values: [String(lvl1), String(lvl2), String(lvl3)] },
+            ]}
+          />
+        </Widget>
+
+        <Widget>
+          <WidgetHeader
+            title="Son Aktiviteler"
+            icon={SparklesIcon}
+            action={
+              <Link href="/profilim" className="text-xs font-medium text-primary hover:underline">
+                Kanıt Geçmişi
+              </Link>
+            }
+          />
+          <ul className="divide-y px-(--card-spacing)">
+            {activities.map((activity, index) => (
+              <li key={`${activity.title}-${index}`} className="flex items-center justify-between gap-4 py-3 text-sm">
+                <div className="flex min-w-0 flex-col gap-0.5">
                   <span className="truncate font-medium">{activity.title}</span>
-                  <span className="text-xs text-muted-foreground">{activity.time}</span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {activity.subtitle} · {activity.time}
+                  </span>
                 </div>
-                <Badge variant="outline" className="border-primary/25 bg-primary/8 text-primary">
-                  {activity.detail}
-                </Badge>
+                <StatusBadge tone={activity.tone} dot={false} className="shrink-0 font-mono text-xs">
+                  {activity.badge}
+                </StatusBadge>
               </li>
             ))}
           </ul>
-        </CardContent>
-      </Card>
+        </Widget>
+      </div>
     </>
   )
 }

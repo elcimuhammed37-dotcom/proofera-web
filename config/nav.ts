@@ -1,4 +1,4 @@
-import { GlobeIcon, LayoutDashboardIcon, ShieldCheckIcon, SwordsIcon } from "lucide-react"
+import { BadgeCheckIcon, BriefcaseIcon, GlobeIcon, LayoutDashboardIcon, MessagesSquareIcon } from "lucide-react"
 
 import type { NavGroup, NavLink } from "@/kit/shell/types"
 
@@ -10,8 +10,9 @@ export const NAV: NavGroup[] = [
   {
     items: [
       { title: "Genel Bakış", href: "/dashboard", icon: LayoutDashboardIcon, shortcut: "o" },
-      { title: "Uygulamalı Quiz", href: "/quiz", icon: SwordsIcon, shortcut: "q" },
-      { title: "Sertifikalar & Doğrulama", href: "/certificates", icon: ShieldCheckIcon, shortcut: "v" },
+      { title: "İş Simülasyonları", href: "/is-simulasyonlari", icon: BriefcaseIcon, shortcut: "s" },
+      { title: "Dinamik Mülakat", href: "/dinamik-mulakat", icon: MessagesSquareIcon, shortcut: "m" },
+      { title: "Yetkinlik Profilim & Kanıtlar", href: "/profilim", icon: BadgeCheckIcon, shortcut: "p" },
       { title: "Tanıtım Sayfası", href: "/tanitim", icon: GlobeIcon, shortcut: "t" },
     ],
   },

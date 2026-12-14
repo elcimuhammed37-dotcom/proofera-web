@@ -17,9 +17,9 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: { default: "ProofEra — Kanıta Dayalı Yetkinlik Platformu", template: "%s · ProofEra" },
+  title: { default: "ProofEra — Somut Çalışmalarla Kanıtlanan Kariyer Platformu", template: "%s · ProofEra" },
   description:
-    "ProofEra; uygulamalı görevler, mini projeler ve süreli düellolarla gerçek üretimi blokzincir güvencesiyle doğrulayan dijital yetkinlik platformudur.",
+    "ProofEra, genç yeteneklerin becerilerini somut çalışmalarla kanıtladığı, şirketlerin ise gerçek yetenekleri keşfettiği bir kariyer platformudur.",
 }
 
 export const viewport: Viewport = {

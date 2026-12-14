@@ -23,7 +23,7 @@ function Tooltip({ format, lineLabel }: { format: (value: number) => string; lin
           labelFormatter={(_, payload) => (payload[0]?.payload as MiniDatum | undefined)?.label ?? ""}
           formatter={(value, name) => (
             <span className="flex w-full justify-between gap-4">
-              {lineLabel && <span className="text-muted-foreground">{name === "line" ? lineLabel : "Value"}</span>}
+              {lineLabel && <span className="text-muted-foreground">{name === "line" ? lineLabel : "Değer"}</span>}
               <span className="font-mono font-medium tabular-nums text-foreground">{format(Number(value))}</span>
             </span>
           )}
@@ -43,7 +43,7 @@ export function BarLine({
   barColor = "var(--chart-lead)",
   lineColor = "var(--chart-line)",
   format = (value) => String(value),
-  lineLabel = "Trend",
+  lineLabel = "Eğilim",
   showLabels = false,
   baseline = 0,
   className,
@@ -62,7 +62,7 @@ export function BarLine({
   const dots = data.length <= 16
   return (
     <ChartContainer
-      config={{ value: { label: "Value", color: barColor }, line: { label: lineLabel, color: lineColor } }}
+      config={{ value: { label: "Değer", color: barColor }, line: { label: lineLabel, color: lineColor } }}
       style={{ "--bar-glow": `color-mix(in oklab, ${barColor} 45%, transparent)` } as React.CSSProperties}
       className={cn("aspect-auto w-full [&_.recharts-surface]:overflow-visible [&_.recharts-bar-rectangle]:drop-shadow-[0_6px_10px_var(--bar-glow)]", className)}
     >

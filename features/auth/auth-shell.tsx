@@ -5,10 +5,12 @@ import Link from "next/link"
 import { BrandLogo } from "@/components/chronicle/brand-logo"
 import { cn } from "@/lib/utils"
 
+import { VALUE_PROPOSITION } from "@/features/landing/proofera-data"
+
 const POINTS = [
-  "Uygulamalı görevler, mini projeler ve süreli düellolarla gerçek üretim",
-  "Blokzincir güvencesiyle zaman damgalı ve QR kodlu yetkinlik sertifikaları",
-  "Tek doğrulama koduyla iş dünyasına sunulabilen şeffaf dijital portföy",
+  "Projeleriniz güvenilirlik düzeyine göre sınıflandırılmış kanıtlara dönüşür",
+  "Gerçek sektör senaryolarına dayalı iş simülasyonları ve dinamik mülakat",
+  "Şirketler yeteneğinizi paylaşılabilir profil ve QR kod üzerinden keşfeder",
 ]
 const PANEL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/auth/panel.webp`
 const DEMO_NOTE = "Demo modu: Herhangi bir e-posta ve şifreyle ya da tek tıkla hızlı giriş butonunu kullanarak panele geçebilirsiniz."
@@ -26,8 +28,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <BrandLogo markClassName="size-7" />
         </Link>
         <div className="mt-auto flex max-w-md flex-col gap-6 pb-10">
-          <p className="text-3xl leading-tight font-semibold tracking-tight text-balance">
-            Sertifika beyanı değil, doğrulanabilir üretim kaydı.
+          <p className="text-2xl leading-snug font-semibold tracking-tight text-balance">
+            {VALUE_PROPOSITION}
           </p>
           <ul className="flex flex-col gap-3 text-sm opacity-85">
             {POINTS.map((point) => (

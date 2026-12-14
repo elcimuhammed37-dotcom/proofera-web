@@ -59,9 +59,9 @@ export function UserMenuContent({ user }: { user: ShellUser }) {
           <BadgeCheckIcon />
           Genel Bakış
         </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/certificates" />}>
+        <DropdownMenuItem render={<Link href="/profilim" />}>
           <ShieldCheckIcon />
-          Sertifikalarım
+          Yetkinlik Profilim
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
